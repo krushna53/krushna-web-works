@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import Eyebrow from "./Eyebrow";
+import Container from "@/components/ui/Container";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function PageHero({
   eyebrow,
@@ -8,29 +9,33 @@ export default function PageHero({
   actions,
   graphic,
   extra,
+  className = "bg-primary-50",
 }: {
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: ReactNode;
   description: string;
   actions?: ReactNode;
   graphic: ReactNode;
   extra?: ReactNode;
+  className?: string;
 }) {
   return (
-    <section className="bg-gradient-to-b from-primary-50 to-white">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 pt-14 pb-16 lg:grid-cols-2 lg:px-8 lg:pt-20">
-        <div className="flex flex-col gap-5">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="text-4xl font-extrabold tracking-tight text-ink-900 sm:text-5xl">
+    <section className={className}>
+      <Container className="flex flex-col items-center gap-12 pt-14 pb-20 lg:flex-row lg:justify-between lg:pt-20 lg:pb-24">
+        <div className="w-full lg:max-w-[560px]">
+          {typeof eyebrow === "string" ? <Eyebrow>{eyebrow}</Eyebrow> : eyebrow}
+          <h1 className="pt-3 text-[38px] leading-[1.08] font-extrabold tracking-[-1px] text-ink-900 sm:text-[60px] sm:leading-[64.8px] sm:tracking-[-1.5px]">
             {title}
           </h1>
-          <p className="max-w-lg text-base leading-relaxed text-ink-500">
+          <p className="max-w-[520px] pt-[22px] text-base leading-relaxed text-ink-500 sm:text-[17px] sm:leading-[27.2px]">
             {description}
           </p>
-          {actions && <div className="flex flex-wrap gap-3 pt-2">{actions}</div>}
+          {actions && <div className="flex flex-wrap gap-3.5 pt-8">{actions}</div>}
         </div>
-        <div className="flex justify-center lg:justify-end">{graphic}</div>
-      </div>
+        <div className="flex w-full max-w-[592px] shrink-0 justify-center lg:w-[49.4%] lg:shrink">
+          {graphic}
+        </div>
+      </Container>
       {extra}
     </section>
   );

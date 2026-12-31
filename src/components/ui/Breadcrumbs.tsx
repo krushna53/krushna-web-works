@@ -12,17 +12,17 @@ export default function Breadcrumbs({
   items: Crumb[];
   tone?: "light" | "dark";
 }) {
-  const base = tone === "dark" ? "text-primary-100" : "text-ink-300";
-  const current = tone === "dark" ? "text-white" : "text-ink-700";
+  const base = tone === "dark" ? "text-ink-100" : "text-ink-500";
+  const current = tone === "dark" ? "text-white" : "text-ink-900";
   const hover = tone === "dark" ? "hover:text-white" : "hover:text-primary-600";
 
   return (
-    <nav aria-label="Breadcrumb" className={`text-sm ${base}`}>
-      <ol className="flex flex-wrap items-center gap-1.5">
+    <nav aria-label="Breadcrumb" className={`text-[13px] leading-4 ${base}`}>
+      <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
-            <li key={item.label} className="flex items-center gap-1.5">
+            <li key={item.label} className="flex items-center gap-2">
               {item.href && !isLast ? (
                 <Link href={item.href} className={`transition-colors ${hover}`}>
                   {item.label}
@@ -32,7 +32,7 @@ export default function Breadcrumbs({
                   {item.label}
                 </span>
               )}
-              {!isLast && <span>/</span>}
+              {!isLast && <span aria-hidden className={tone === "dark" ? "opacity-60" : "text-ink-300"}>/</span>}
             </li>
           );
         })}

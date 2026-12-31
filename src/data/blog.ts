@@ -1,12 +1,9 @@
-import type { LucideIcon } from "lucide-react";
+import { AccessibilityIcon, AtomIcon, BoltIcon, DropletIcon, type IconComponent } from "@/components/ui/icons";
 import {
-  Droplet,
   Layers,
-  Zap,
   Users,
   Sun,
-  Accessibility,
-  BarChart3,
+  ChartNoAxesColumn,
 } from "lucide-react";
 
 export type BlogCategory =
@@ -28,7 +25,7 @@ export type BlogSection = {
 
 export type BlogPost = {
   slug: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   category: BlogCategory;
   title: string;
   excerpt: string;
@@ -44,16 +41,22 @@ export type BlogPost = {
     headless: string;
   }[];
   isFeatured?: boolean;
+  /** Short label for the last breadcrumb; falls back to the title. */
+  breadcrumb?: string;
+  /** Icon in the article hero when it differs from the card icon. */
+  heroIcon?: IconComponent;
+  /** Slugs shown under "Related articles"; falls back to the latest posts. */
+  related?: string[];
 };
 
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "choosing-the-right-cms",
-    icon: Droplet,
+    icon: DropletIcon,
     category: "Web Development",
     title: "Choosing the right CMS for your next website",
     excerpt:
-      "Explore key considerations, trade-offs and practical advice for selecting a CMS that fits your organisation's goals, technical needs and long-term growth.",
+      "Explore key considerations, trade-offs and practical advice for selecting a CMS that fits your organisation’s goals, technical needs and long-term growth.",
     author: "Sagar Bharvadiya",
     authorInitials: "SB",
     date: "12 Oct 2026",
@@ -66,7 +69,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Start with your content",
         paragraphs: [
-          "Think about the type and volume of content you need to manage. If you have complex content structures, multiple content types and detailed publishing workflows, Drupal's structured approach can be a strong fit. For content delivered across multiple channels, a headless CMS offers more flexibility through APIs.",
+          "Think about the type and volume of content you need to manage. If you have complex content structures, multiple content types and detailed publishing workflows, Drupal’s structured approach can be a strong fit. For content delivered across multiple channels, a headless CMS offers more flexibility through APIs.",
         ],
       },
       {
@@ -112,6 +115,9 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     isFeatured: true,
+    breadcrumb: "CMS Guide",
+    heroIcon: Layers,
+    related: ["drupal-best-practices", "cms-integration-planning", "future-proofing-website"],
   },
   {
     slug: "scalable-content-architecture-drupal",
@@ -143,14 +149,14 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Plan for growth from day one",
         paragraphs: [
-          "Build content types and fields that can flex as your organisation's needs change, rather than over-fitting to today's requirements.",
+          "Build content types and fields that can flex as your organisation’s needs change, rather than over-fitting to today’s requirements.",
         ],
       },
     ],
   },
   {
     slug: "reusable-react-components",
-    icon: Zap,
+    icon: AtomIcon,
     category: "React",
     title: "Reusable React components for modern web applications",
     excerpt:
@@ -179,7 +185,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "improving-performance-gatsby",
-    icon: Zap,
+    icon: BoltIcon,
     category: "Gatsby",
     title: "Improving performance with Gatsby",
     excerpt:
@@ -189,19 +195,19 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "15 Sep 2026",
     readTime: "6 min read",
     intro: [
-      "Gatsby is fast by default, but there's always more you can do to squeeze out extra performance as your site grows.",
+      "Gatsby is fast by default, but there’s always more you can do to squeeze out extra performance as your site grows.",
     ],
     sections: [
       {
         heading: "Optimise images first",
         paragraphs: [
-          "Images are usually the biggest contributor to page weight. Gatsby's image processing tools can handle most of this automatically if configured well.",
+          "Images are usually the biggest contributor to page weight. Gatsby’s image processing tools can handle most of this automatically if configured well.",
         ],
       },
       {
         heading: "Audit your plugins",
         paragraphs: [
-          "Every plugin adds build time and potential overhead. Regularly review what's actually needed.",
+          "Every plugin adds build time and potential overhead. Regularly review what’s actually needed.",
         ],
       },
     ],
@@ -247,7 +253,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "29 Aug 2026",
     readTime: "4 min read",
     intro: [
-      "Good maintenance is mostly invisible — until it's missing. Here's what a healthy maintenance routine actually looks like.",
+      "Good maintenance is mostly invisible — until it’s missing. Here’s what a healthy maintenance routine actually looks like.",
     ],
     sections: [
       {
@@ -257,7 +263,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "Monitor, don't just react",
+        heading: "Monitor, don’t just react",
         paragraphs: [
           "Proactive monitoring catches small issues before they become costly outages.",
         ],
@@ -266,7 +272,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "building-accessible-web-experiences",
-    icon: Accessibility,
+    icon: AccessibilityIcon,
     category: "Accessibility",
     title: "Building more accessible web experiences",
     excerpt:
@@ -276,26 +282,26 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "20 Aug 2026",
     readTime: "5 min read",
     intro: [
-      "Accessibility isn't a checklist you tick at the end of a project — it's a mindset that shapes decisions throughout.",
+      "Accessibility isn’t a checklist you tick at the end of a project — it’s a mindset that shapes decisions throughout.",
     ],
     sections: [
       {
         heading: "Design with keyboard users in mind",
         paragraphs: [
-          "If your site works well with a keyboard alone, you've already solved many common accessibility issues.",
+          "If your site works well with a keyboard alone, you’ve already solved many common accessibility issues.",
         ],
       },
       {
         heading: "Write meaningful alt text",
         paragraphs: [
-          "Alt text should describe purpose, not just appearance, so it's genuinely useful to screen reader users.",
+          "Alt text should describe purpose, not just appearance, so it’s genuinely useful to screen reader users.",
         ],
       },
     ],
   },
   {
     slug: "drupal-best-practices",
-    icon: Droplet,
+    icon: DropletIcon,
     category: "Web Development",
     title: "Drupal best practices for modern websites",
     excerpt:
@@ -327,7 +333,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "02 Aug 2026",
     readTime: "5 min read",
     intro: [
-      "Integrations are easiest to get right when they're planned before development starts, not bolted on afterwards.",
+      "Integrations are easiest to get right when they’re planned before development starts, not bolted on afterwards.",
     ],
     sections: [
       {
@@ -340,7 +346,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "future-proofing-website",
-    icon: BarChart3,
+    icon: ChartNoAxesColumn,
     category: "Strategy",
     title: "Future-proofing your website for growth",
     excerpt: "Make choices today that keep your options open tomorrow.",
@@ -355,7 +361,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Favour flexible architecture",
         paragraphs: [
-          "Structured content and clean APIs make it far easier to adapt as your organisation's needs change.",
+          "Structured content and clean APIs make it far easier to adapt as your organisation’s needs change.",
         ],
       },
     ],
@@ -371,5 +377,9 @@ export function getFeaturedPost() {
 }
 
 export function getRelatedPosts(slug: string, count = 3) {
-  return BLOG_POSTS.filter((post) => post.slug !== slug).slice(0, count);
+  const picked = (getBlogPostBySlug(slug)?.related ?? [])
+    .map(getBlogPostBySlug)
+    .filter((post): post is BlogPost => Boolean(post));
+  const others = BLOG_POSTS.filter((post) => post.slug !== slug && !picked.includes(post));
+  return [...picked, ...others].slice(0, count);
 }

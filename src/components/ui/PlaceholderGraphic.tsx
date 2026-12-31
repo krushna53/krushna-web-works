@@ -1,5 +1,4 @@
-import type { LucideIcon } from "lucide-react";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, type IconComponent } from "@/components/ui/icons";
 
 export default function PlaceholderGraphic({
   icon: Icon = ImageIcon,
@@ -7,7 +6,7 @@ export default function PlaceholderGraphic({
   className = "",
   variant = "light",
 }: {
-  icon?: LucideIcon;
+  icon?: IconComponent;
   label?: string;
   className?: string;
   variant?: "light" | "dark";
@@ -15,15 +14,15 @@ export default function PlaceholderGraphic({
   const isDark = variant === "dark";
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-2 rounded-2xl ${
+      className={`flex flex-col items-center justify-center gap-2.5 ${
         isDark
-          ? "bg-gradient-to-br from-primary-700 to-primary-500 text-white"
-          : "bg-gradient-to-br from-primary-50 to-primary-100 text-primary-500"
+          ? "bg-gradient-to-br from-[#0a7fcc] to-[#004e94] text-white"
+          : "bg-gradient-to-br from-primary-50 to-[#d3e9f7] dark:to-primary-200 text-primary-400"
       } ${className}`}
     >
-      <Icon className="size-8" strokeWidth={1.5} />
+      <Icon className="size-10" strokeWidth={1.5} />
       <span
-        className={`text-xs font-medium ${isDark ? "text-primary-100" : "text-primary-400"}`}
+        className={`text-[13px] leading-4 font-semibold ${isDark ? "text-white" : "text-primary-400"}`}
       >
         {label}
       </span>

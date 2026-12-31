@@ -1,6 +1,7 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { Service } from "@/data/services";
+import IconCircle from "@/components/ui/IconCircle";
+import SmartLink from "@/components/ui/SmartLink";
+import { ArrowRightIcon } from "@/components/ui/icons";
 
 export default function ServiceCard({
   service,
@@ -9,44 +10,40 @@ export default function ServiceCard({
   service: Service;
   highlighted?: boolean;
 }) {
-  const Icon = service.icon;
-
   return (
-    <Link
+    <SmartLink
       href={`/services/${service.slug}`}
-      className={`group flex flex-col gap-4 rounded-2xl border p-6 transition-shadow hover:shadow-lg hover:shadow-primary-900/5 ${
+      className={`group flex min-h-[300px] flex-col items-start rounded-[18px] p-8 transition-shadow hover:shadow-lg hover:shadow-primary-900/5 ${
         highlighted
-          ? "border-transparent bg-gradient-to-br from-primary-700 to-primary-600 text-white"
-          : "border-primary-50 bg-white"
+          ? "bg-gradient-to-br from-[#0a7fcc] to-[#004e94] text-white"
+          : "border border-line bg-white dark:bg-ink-800"
       }`}
     >
-      <div
-        className={`flex size-11 items-center justify-center rounded-xl ${
-          highlighted ? "bg-white/15 text-white" : "bg-primary-50 text-primary-600"
+      <IconCircle
+        icon={service.icon}
+        size="card"
+        className={`${
+          highlighted ? "bg-white/[0.18] text-white" : "bg-primary-200 text-primary-600"
         }`}
+      />
+      <h3
+        className={`pt-[22px] text-[21px] leading-[25px] font-bold ${highlighted ? "text-white" : "text-ink-900"}`}
       >
-        <Icon className="size-5" strokeWidth={1.75} />
-      </div>
-      <div className="flex flex-1 flex-col gap-2">
-        <h3 className={`text-lg font-bold ${highlighted ? "text-white" : "text-ink-900"}`}>
-          {service.title}
-        </h3>
-        <p
-          className={`text-sm leading-relaxed ${
-            highlighted ? "text-primary-50/90" : "text-ink-500"
-          }`}
-        >
-          {service.shortDescription}
-        </p>
-      </div>
+        {service.title}
+      </h3>
+      <p
+        className={`pt-2 text-[15px] leading-6 ${highlighted ? "text-primary-100" : "text-ink-500"}`}
+      >
+        {service.shortDescription}
+      </p>
       <span
-        className={`inline-flex items-center gap-1.5 text-sm font-semibold ${
+        className={`mt-auto inline-flex items-center gap-1.5 pt-5 text-sm leading-[17px] font-bold ${
           highlighted ? "text-white" : "text-primary-600"
         }`}
       >
         Explore Service
-        <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
       </span>
-    </Link>
+    </SmartLink>
   );
 }

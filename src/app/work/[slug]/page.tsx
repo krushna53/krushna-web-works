@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Layers, Code2, Users as UsersIcon, BarChart3, MonitorSmartphone, ArrowRight } from "lucide-react";
-import Container from "@/components/ui/Container";
-import Eyebrow from "@/components/ui/Eyebrow";
+import { ChartNoAxesColumn, Database, FileText, Monitor, Users } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import PlaceholderGraphic from "@/components/ui/PlaceholderGraphic";
+import Container from "@/components/ui/Container";
 import CtaBanner from "@/components/ui/CtaBanner";
+import Eyebrow from "@/components/ui/Eyebrow";
+import IconCircle from "@/components/ui/IconCircle";
+import PlaceholderGraphic from "@/components/ui/PlaceholderGraphic";
+import SectionIntro from "@/components/ui/SectionIntro";
+import SmartLink from "@/components/ui/SmartLink";
+import { ArrowRightIcon, BoltIcon, CodeIcon } from "@/components/ui/icons";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
+
+const OUTCOME_ICONS = [FileText, BoltIcon, ChartNoAxesColumn];
+const CARD_HEADING = "pt-3 text-[24px] leading-[30px] font-extrabold tracking-[-0.5px] text-ink-900 sm:text-[28px] sm:leading-[34px]";
+const CARD_TEXT = "pt-3 text-base leading-relaxed text-ink-500 sm:text-[17px] sm:leading-[27.2px]";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -39,30 +47,33 @@ export default async function CaseStudyPage({
   const currentIndex = PROJECTS.findIndex((p) => p.slug === slug);
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
+  const facts = [
+    { icon: Database, title: "Scope", value: project.scope },
+    { icon: CodeIcon, title: "Stack", value: project.stack },
+    { icon: Users, title: "Client", value: project.client },
+    { icon: ChartNoAxesColumn, title: "Timeline", value: project.timeline },
+  ];
+
   return (
     <>
-      <section className="bg-gradient-to-r from-primary-800 via-primary-700 to-primary-600 pb-14">
-        <Container className="pt-6">
-          <Breadcrumbs
-            tone="dark"
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Work", href: "/work" },
-              { label: project.title },
-            ]}
-          />
-        </Container>
-        <Container className="grid grid-cols-1 items-center gap-10 pt-8 lg:grid-cols-2">
-          <div className="flex flex-col gap-4">
-            <p className="text-xs font-bold tracking-[0.12em] text-primary-200 uppercase">
+      <section className="bg-[linear-gradient(148deg,#102a43,#0062b8)]">
+        <Container className="flex flex-col items-center gap-12 pt-14 pb-[72px] lg:flex-row lg:justify-between">
+          <div className="w-full lg:max-w-[560px]">
+            <Breadcrumbs
+              tone="dark"
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Work", href: "/work" },
+                { label: project.breadcrumb ?? project.title },
+              ]}
+            />
+            <p className="pt-7 text-xs leading-[15px] font-bold tracking-[1.6px] text-[#009bd8] uppercase">
               {project.heroEyebrow}
             </p>
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              {project.title === "WordPress to React Migration"
-                ? "From WordPress to a flexible React experience."
-                : project.title}
+            <h1 className="pt-3 text-[38px] leading-[1.08] font-extrabold tracking-[-1px] text-white sm:text-[60px] sm:leading-[64.8px] sm:tracking-[-1.5px]">
+              {project.headline ?? project.title}
             </h1>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5 pt-[26px]">
               {project.tags.map((tag) => (
                 <Badge key={tag} tone="dark">
                   {tag}
@@ -70,144 +81,124 @@ export default async function CaseStudyPage({
               ))}
             </div>
           </div>
-          <PlaceholderGraphic
-            icon={MonitorSmartphone}
-            label="Website screenshot"
-            className="h-64 w-full"
-          />
-        </Container>
-      </section>
-
-      <section className="py-16">
-        <Container className="flex flex-col gap-6 rounded-2xl bg-primary-50/70 p-8">
-          <div>
-            <p className="text-xs font-bold tracking-[0.12em] text-primary-600 uppercase">
-              {project.heroEyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-ink-900">Project overview</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">
-              {project.heroDescription}
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-            <div className="flex items-start gap-3">
-              <Layers className="size-5 shrink-0 text-primary-600" />
-              <div>
-                <p className="text-sm font-bold text-ink-900">Scope</p>
-                <p className="text-xs text-ink-500">{project.scope}</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <Code2 className="size-5 shrink-0 text-primary-600" />
-              <div>
-                <p className="text-sm font-bold text-ink-900">Stack</p>
-                <p className="text-xs text-ink-500">{project.stack}</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <UsersIcon className="size-5 shrink-0 text-primary-600" />
-              <div>
-                <p className="text-sm font-bold text-ink-900">Client</p>
-                <p className="text-xs text-ink-500">{project.client}</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <BarChart3 className="size-5 shrink-0 text-primary-600" />
-              <div>
-                <p className="text-sm font-bold text-ink-900">Timeline</p>
-                <p className="text-xs text-ink-500">{project.timeline}</p>
-              </div>
+          <div className="flex w-full max-w-[592px] shrink-0 justify-center lg:w-[49.4%] lg:shrink">
+            <div className="w-full max-w-[520px] rounded-[18px] border border-white/10 bg-[#183553] p-4">
+              <PlaceholderGraphic
+                icon={Monitor}
+                label="Website screenshot"
+                className="aspect-[486/302] w-full rounded-[10px]"
+              />
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="pb-16">
-        <Container className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-primary-50 bg-white p-7">
-            <Eyebrow>{project.heroEyebrow}</Eyebrow>
-            <h3 className="mt-2 text-xl font-bold text-ink-900">The challenge</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-500">{project.challenge}</p>
-          </div>
-          <div className="rounded-2xl border border-primary-50 bg-white p-7">
-            <Eyebrow>Our Approach</Eyebrow>
-            <h3 className="mt-2 text-xl font-bold text-ink-900">Our approach</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-500">{project.approach}</p>
-          </div>
-        </Container>
-      </section>
-
-      <section className="pb-16">
-        <Container className="flex flex-col gap-8">
-          <div>
-            <Eyebrow>{project.heroEyebrow}</Eyebrow>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">
-              Website design
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <PlaceholderGraphic label="Homepage design" className="h-72 w-full" />
-            <PlaceholderGraphic label="Stories page design" className="h-72 w-full" />
-          </div>
-        </Container>
-      </section>
-
-      <section className="pb-16">
+      <section className="py-14 lg:py-[88px]">
         <Container>
-          <div className="flex flex-col gap-6 rounded-2xl bg-primary-50/70 p-8">
+          <div className="grid grid-cols-1 gap-8 rounded-[18px] bg-primary-50 p-7 sm:p-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
             <div>
-              <Eyebrow>The Outcome</Eyebrow>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">
-                The outcome
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">
-                {project.outcome}
-              </p>
+              <Eyebrow>{project.heroEyebrow}</Eyebrow>
+              <h2 className={CARD_HEADING}>Project overview</h2>
+              <p className={CARD_TEXT}>{project.heroDescription}</p>
             </div>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-              {project.outcomePoints.map(({ title, description }) => (
-                <div key={title} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-bold text-primary-700">
-                    ✓
-                  </span>
+            <dl className="grid grid-cols-1 content-start gap-6 sm:grid-cols-2">
+              {facts.map(({ icon, title, value }) => (
+                <div key={title} className="flex items-center gap-3.5">
+                  <IconCircle icon={icon} size="xs" className="bg-primary-200 text-primary-600" />
                   <div>
-                    <p className="text-sm font-bold text-ink-900">{title}</p>
-                    <p className="text-xs text-ink-500">{description}</p>
+                    <dt className="text-[15px] leading-[18px] font-bold text-ink-900">{title}</dt>
+                    <dd className="text-[13px] leading-[19.5px] text-ink-500">{value}</dd>
                   </div>
                 </div>
               ))}
-            </div>
+            </dl>
+          </div>
+          <div className="grid grid-cols-1 gap-6 pt-6 md:grid-cols-2">
+            {[
+              { title: "The challenge", text: project.challenge },
+              { title: "Our approach", text: project.approach },
+            ].map(({ title, text }) => (
+              <div
+                key={title}
+                className="rounded-[18px] border border-line bg-white p-7 sm:p-9 dark:bg-ink-800"
+              >
+                <Eyebrow>{title}</Eyebrow>
+                <h3 className={CARD_HEADING}>{title}</h3>
+                <p className={CARD_TEXT}>{text}</p>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
 
-      <section className="pb-16">
+      <section className="pb-14 lg:pb-[88px]">
         <Container>
-          <a
-            href={`/work/${nextProject.slug}`}
-            className="group flex flex-col items-start justify-between gap-6 rounded-2xl bg-primary-50/70 p-6 sm:flex-row sm:items-center"
-          >
-            <div className="flex items-center gap-5">
-              <PlaceholderGraphic label="Next project" className="h-20 w-28 shrink-0" />
-              <div>
-                <p className="text-xs font-semibold text-ink-400">Next project</p>
-                <p className="font-bold text-ink-900">
-                  {nextProject.title === "WordPress to React Migration"
-                    ? "Digital platform for sustainable travel"
-                    : nextProject.title}
-                </p>
-              </div>
-            </div>
-            <ArrowRight className="size-5 text-ink-700 transition-transform group-hover:translate-x-1" />
-          </a>
+          <SectionIntro eyebrow={project.heroEyebrow} title="Website design" />
+          <div className="grid grid-cols-1 gap-6 pt-11 md:grid-cols-2">
+            {["Homepage design", "Stories page design"].map((label) => (
+              <PlaceholderGraphic
+                key={label}
+                icon={Monitor}
+                label={label}
+                className="h-72 w-full rounded-[18px] lg:h-[440px]"
+              />
+            ))}
+          </div>
         </Container>
       </section>
 
-      <Container className="pb-20">
+      <section className="pb-14 lg:pb-[88px]">
+        <Container>
+          <div className="grid grid-cols-1 gap-8 rounded-[18px] bg-primary-50 p-7 sm:p-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+            <div>
+              <Eyebrow>The Outcome</Eyebrow>
+              <h2 className={CARD_HEADING}>The outcome</h2>
+              <p className={CARD_TEXT}>{project.outcome}</p>
+            </div>
+            <ul className="flex flex-col gap-5">
+              {project.outcomePoints.map(({ title, description }, index) => (
+                <li key={title} className="flex items-center gap-3.5">
+                  <IconCircle
+                    icon={OUTCOME_ICONS[index % OUTCOME_ICONS.length]}
+                    size="2xs"
+                    className="bg-primary-200 text-primary-600"
+                  />
+                  <div>
+                    <p className="text-[15px] leading-[18px] font-bold text-ink-900">{title}</p>
+                    <p className="text-[13px] leading-[19.5px] text-ink-500">{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <section className="pb-6">
+        <Container>
+          <SmartLink href={`/work/${nextProject.slug}`} className="group block">
+            <div className="flex items-center gap-5 rounded-[18px] bg-primary-50 p-5 sm:gap-7">
+              <PlaceholderGraphic
+                label="Next project"
+                className="h-24 w-28 shrink-0 rounded-[12px] sm:h-[120px] sm:w-[220px]"
+              />
+              <div className="flex-1">
+                <p className="text-[13px] leading-[19.5px] text-ink-500">Next project</p>
+                <h3 className="text-[17px] leading-[21px] font-bold text-ink-900 sm:text-[21px] sm:leading-[25px]">
+                  {nextProject.headline ?? nextProject.title}
+                </h3>
+              </div>
+              <ArrowRightIcon className="size-6 text-primary-600 transition-transform group-hover:translate-x-1 sm:size-7" />
+            </div>
+          </SmartLink>
+        </Container>
+      </section>
+
+      <Container className="pt-10 pb-20">
         <CtaBanner
           eyebrow={project.heroEyebrow}
           title="Have a similar project in mind?"
-          description="Let's discuss how we can help you build a flexible, future-ready digital experience."
+          description="Let’s discuss how we can help you build a flexible, future-ready digital experience."
           buttonLabel="Get in touch"
           buttonHref="/contact"
         />

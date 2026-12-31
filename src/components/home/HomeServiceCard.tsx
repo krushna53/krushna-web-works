@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import SmartLink from "@/components/ui/SmartLink";
 import type { Service } from "@/data/services";
 
@@ -12,13 +12,13 @@ export default function HomeServiceCard({ service }: { service: Service }) {
           <Icon className="size-[22px]" strokeWidth={1.75} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h3 className="text-[17px] font-bold text-ink-900">{service.title}</h3>
-          <p className="text-[13px] leading-[20px] text-ink-500">
+          <h3 className="text-[17px] leading-[21px] font-bold text-ink-900">{service.title}</h3>
+          <p className="text-[13px] leading-[19.5px] text-ink-500">
             {service.shortDescription}
           </p>
         </div>
         <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full border border-line text-primary-600 transition-colors duration-200 group-hover:border-primary-600 group-hover:bg-primary-600 group-hover:text-white">
-          <ArrowRight className="size-[14px]" strokeWidth={2} />
+          <ArrowRightIcon className="size-[14px]" />
         </span>
       </div>
     </SmartLink>

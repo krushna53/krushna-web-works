@@ -28,22 +28,23 @@ export default function Header() {
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="sticky top-0 z-50 border-b border-line/70 bg-white/90 backdrop-blur-md dark:bg-ink-950/90"
+      className="sticky top-0 z-50 border-b border-line bg-white dark:bg-ink-950/90"
     >
-      <div className="mx-auto flex h-[84px] w-full max-w-[1440px] items-center justify-between px-6 sm:px-8 lg:px-12 min-[1440px]:px-[120px]">
+      <div className="relative mx-auto flex h-[84px] w-full max-w-[1248px] items-center justify-between gap-4 px-6">
         <Logo variant={mounted && resolvedTheme === "dark" ? "dark" : "light"} />
 
-        <nav className="hidden items-center lg:flex">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-10">
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
-            const enabled = isRouteEnabled(link.href);
+            const className = `border-b-[3px] py-[30px] text-[15px] leading-[18px] font-semibold ${
+              active
+                ? "border-primary-500 text-primary-600"
+                : "border-transparent text-ink-900"
+            }`;
 
-            if (!enabled) {
+            if (!isRouteEnabled(link.href)) {
               return (
-                <span
-                  key={link.href}
-                  className="px-5 py-[30px] text-[15px] font-semibold text-ink-700"
-                >
+                <span key={link.href} className={className}>
                   {link.label}
                 </span>
               );
@@ -53,31 +54,20 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="group relative px-5 py-[30px] text-[15px] font-semibold"
+                aria-current={active ? "page" : undefined}
+                className={`${className} transition-colors hover:text-primary-600`}
               >
-                <span
-                  className={
-                    active
-                      ? "text-primary-600"
-                      : "text-ink-700 transition-colors group-hover:text-primary-600"
-                  }
-                >
-                  {link.label}
-                </span>
-                {active && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute bottom-[22px] left-5 right-5 h-0.5 rounded-full bg-primary-600"
-                  />
-                )}
+                {link.label}
               </Link>
             );
           })}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
+          {/* Sits in the page margin on wide screens so the row keeps its 1200px layout. */}
+          <div className="min-[1380px]:absolute min-[1380px]:left-full">
+            <ThemeToggle />
+          </div>
           <Button href="/contact" size="md">
             Contact Us
           </Button>
@@ -115,7 +105,9 @@ export default function Header() {
                   return (
                     <span
                       key={link.href}
-                      className="rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-700"
+                      className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${
+                        active ? "bg-primary-50 text-primary-600" : "text-ink-700"
+                      }`}
                     >
                       {link.label}
                     </span>

@@ -1,16 +1,18 @@
-import type { LucideIcon } from "lucide-react";
+import { Database, Layers, Monitor, Users } from "lucide-react";
 import {
-  Droplet,
-  Atom,
-  MonitorSmartphone,
-  MessageSquare,
-  Sun,
-  Users,
-} from "lucide-react";
+  AccessibilityIcon,
+  AtomIcon,
+  ChatIcon,
+  CodeIcon,
+  DropletIcon,
+  GearIcon,
+  ShieldIcon,
+  type IconComponent,
+} from "@/components/ui/icons";
 
 export type Service = {
   slug: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   title: string;
   shortDescription: string;
   eyebrow: string;
@@ -20,19 +22,20 @@ export type Service = {
   deliverEyebrow: string;
   deliverTitle: string;
   deliverDescription: string;
-  deliverables: { icon: LucideIcon; title: string; description: string }[];
+  deliverables: { icon: IconComponent; title: string; description: string }[];
   approachTitle: string;
   approachDescription: string;
   approachPoints: string[];
   codeSnippet: string[];
   faqs: { question: string; answer: string }[];
   relatedProjectSlugs: string[];
+  previews?: { badge: string; title: string; description: string; href: string }[];
 };
 
 export const SERVICES: Service[] = [
   {
     slug: "drupal-development",
-    icon: Droplet,
+    icon: DropletIcon,
     title: "Drupal Development",
     shortDescription:
       "Custom Drupal websites, themes and modules built for flexibility, security and long-term growth.",
@@ -51,42 +54,42 @@ export const SERVICES: Service[] = [
       "From strategy and build to ongoing support, we help you get the most from Drupal.",
     deliverables: [
       {
-        icon: MonitorSmartphone,
+        icon: CodeIcon,
         title: "Custom Drupal development",
         description:
           "Tailored functionality, custom modules and themes to meet your unique requirements.",
       },
       {
-        icon: Atom,
+        icon: Layers,
         title: "CMS architecture",
         description:
-          "Scalable, secure and future-ready architecture designed for your content and users.",
+          "Scalable, secure and future-ready Drupal architecture designed for your content and users.",
       },
       {
-        icon: Droplet,
+        icon: Database,
         title: "Migration & upgrades",
         description:
           "Seamless migration from older Drupal versions or other platforms, with minimal disruption.",
       },
       {
-        icon: Sun,
+        icon: GearIcon,
         title: "Integrations",
         description:
           "Connect Drupal with your existing tools, CRMs and third-party services.",
       },
       {
-        icon: Users,
+        icon: AccessibilityIcon,
         title: "Accessibility",
         description: "Inclusive, WCAG-aligned websites that work for everyone.",
       },
       {
-        icon: MessageSquare,
+        icon: ShieldIcon,
         title: "Maintenance & support",
         description:
           "Ongoing support, security updates and proactive improvements.",
       },
     ],
-    approachTitle: "Solid foundations. Flexible for what's next.",
+    approachTitle: "Solid foundations. Flexible for what’s next.",
     approachDescription:
       "We follow proven Drupal development practices, combining technical excellence with a pragmatic approach to delivery.",
     approachPoints: [
@@ -138,10 +141,33 @@ export const SERVICES: Service[] = [
       "environmental-ngo-website",
       "membership-management-portal",
     ],
+    previews: [
+      {
+        badge: "Drupal 10 · Government",
+        title: "City Council Website",
+        description:
+          "A modern, accessible website for a local authority with improved content management.",
+        href: "/work/city-council-website",
+      },
+      {
+        badge: "Drupal 10 · Non-profit",
+        title: "Conservation Organisation",
+        description:
+          "A flexible Drupal platform to support campaigns, content and community engagement.",
+        href: "/work/environmental-ngo-website",
+      },
+      {
+        badge: "Drupal 9 · Education",
+        title: "University Website",
+        description:
+          "A multi-site Drupal solution with streamlined content workflows and improved accessibility.",
+        href: "/work",
+      },
+    ],
   },
   {
     slug: "front-end-development",
-    icon: Atom,
+    icon: AtomIcon,
     title: "Front-end Development",
     shortDescription:
       "Modern, fast and accessible front-end experiences using React and Gatsby.",
@@ -160,25 +186,25 @@ export const SERVICES: Service[] = [
       "From design systems to production-ready interfaces, we help you ship fast, reliable front-ends.",
     deliverables: [
       {
-        icon: Atom,
+        icon: AtomIcon,
         title: "React applications",
         description:
           "Robust, component-based front-ends built with modern React patterns.",
       },
       {
-        icon: Sun,
+        icon: GearIcon,
         title: "Gatsby websites",
         description:
           "Fast, SEO-friendly static and content-driven sites powered by Gatsby.",
       },
       {
-        icon: MonitorSmartphone,
+        icon: Monitor,
         title: "Design system builds",
         description:
           "Reusable component libraries that keep your product consistent as it grows.",
       },
       {
-        icon: Droplet,
+        icon: DropletIcon,
         title: "Headless CMS integration",
         description:
           "Connecting your front-end to Drupal, Contentful or other headless content sources.",
@@ -189,7 +215,7 @@ export const SERVICES: Service[] = [
         description: "Inclusive interfaces that meet WCAG standards.",
       },
       {
-        icon: MessageSquare,
+        icon: ChatIcon,
         title: "Ongoing iteration",
         description: "Continued support as your product and users evolve.",
       },
@@ -243,7 +269,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "web-app-development",
-    icon: MonitorSmartphone,
+    icon: Monitor,
     title: "Web App Development",
     shortDescription:
       "Robust web applications tailored to your unique business needs.",
@@ -262,25 +288,25 @@ export const SERVICES: Service[] = [
       "We help you turn complex requirements into reliable, maintainable web applications.",
     deliverables: [
       {
-        icon: MonitorSmartphone,
+        icon: Monitor,
         title: "Custom web applications",
         description:
           "Bespoke applications designed around your specific business processes.",
       },
       {
-        icon: Atom,
+        icon: AtomIcon,
         title: "API development",
         description:
           "Reliable, well-documented APIs that connect your systems together.",
       },
       {
-        icon: Droplet,
+        icon: DropletIcon,
         title: "Database design",
         description:
           "Scalable data models that keep your application fast as it grows.",
       },
       {
-        icon: Sun,
+        icon: GearIcon,
         title: "Third-party integrations",
         description: "Connecting your app with the tools your team already uses.",
       },
@@ -290,7 +316,7 @@ export const SERVICES: Service[] = [
         description: "Secure, role-based access tailored to your organisation.",
       },
       {
-        icon: MessageSquare,
+        icon: ChatIcon,
         title: "Support & iteration",
         description: "Ongoing improvements as your business needs change.",
       },
@@ -339,7 +365,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "consulting",
-    icon: MessageSquare,
+    icon: ChatIcon,
     title: "Consulting",
     shortDescription:
       "Strategic guidance on technology, architecture and open source adoption.",
@@ -358,25 +384,25 @@ export const SERVICES: Service[] = [
       "From early strategy to platform reviews, we help you make the right calls at the right time.",
     deliverables: [
       {
-        icon: MessageSquare,
+        icon: ChatIcon,
         title: "Technology strategy",
         description:
           "Clear recommendations on platforms, tools and approach for your goals.",
       },
       {
-        icon: Droplet,
+        icon: DropletIcon,
         title: "Open source adoption",
         description:
           "Guidance on adopting Drupal, React and other open source technologies.",
       },
       {
-        icon: Atom,
+        icon: AtomIcon,
         title: "Architecture review",
         description:
           "Independent review of your existing systems and architecture.",
       },
       {
-        icon: Sun,
+        icon: GearIcon,
         title: "Roadmap planning",
         description: "Practical, prioritised roadmaps aligned to your resources.",
       },
@@ -386,14 +412,14 @@ export const SERVICES: Service[] = [
         description: "Guidance on structuring teams and delivery processes.",
       },
       {
-        icon: MonitorSmartphone,
+        icon: Monitor,
         title: "Vendor evaluation",
         description: "Independent support evaluating platforms and vendors.",
       },
     ],
-    approachTitle: "Advice that's honest and practical.",
+    approachTitle: "Advice that’s honest and practical.",
     approachDescription:
-      "We give you the same advice we'd want to hear — grounded in experience, not sales targets.",
+      "We give you the same advice we’d want to hear — grounded in experience, not sales targets.",
     approachPoints: [
       "Independent, vendor-neutral advice",
       "Grounded in real delivery experience",
@@ -417,7 +443,7 @@ export const SERVICES: Service[] = [
       {
         question: "Do you recommend specific vendors?",
         answer:
-          "Our advice is independent — we recommend what's right for you, not a particular vendor.",
+          "Our advice is independent — we recommend what’s right for you, not a particular vendor.",
       },
       {
         question: "How long does a consulting engagement take?",
@@ -434,7 +460,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "support-maintenance",
-    icon: Sun,
+    icon: GearIcon,
     title: "Support & Maintenance",
     shortDescription:
       "Proactive support, updates and maintenance to keep your products running smoothly.",
@@ -453,23 +479,23 @@ export const SERVICES: Service[] = [
       "From routine updates to urgent fixes, we help you stay secure and online.",
     deliverables: [
       {
-        icon: Sun,
+        icon: GearIcon,
         title: "Proactive maintenance",
         description:
           "Regular updates, patches and security monitoring across your platform.",
       },
       {
-        icon: MessageSquare,
+        icon: ChatIcon,
         title: "Responsive support",
         description: "Fast, friendly support when something needs attention.",
       },
       {
-        icon: Droplet,
+        icon: DropletIcon,
         title: "Performance monitoring",
         description: "Ongoing monitoring to catch issues before they grow.",
       },
       {
-        icon: Atom,
+        icon: AtomIcon,
         title: "Feature improvements",
         description: "Incremental improvements based on real usage and feedback.",
       },
@@ -479,7 +505,7 @@ export const SERVICES: Service[] = [
         description: "A consistent team who understands your platform.",
       },
       {
-        icon: MonitorSmartphone,
+        icon: Monitor,
         title: "Reporting",
         description: "Clear, regular reporting on site health and activity.",
       },
@@ -503,12 +529,12 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       {
-        question: "What's included in a support plan?",
+        question: "What’s included in a support plan?",
         answer:
           "Typically security updates, monitoring, bug fixes and a set amount of ongoing improvement time.",
       },
       {
-        question: "Can you support a site you didn't build?",
+        question: "Can you support a site you didn’t build?",
         answer:
           "Yes, we regularly take over support for existing Drupal and React websites.",
       },
@@ -548,30 +574,30 @@ export const SERVICES: Service[] = [
       {
         icon: Users,
         title: "CiviCRM implementation",
-        description: "End-to-end setup tailored to your organisation's structure.",
+        description: "End-to-end setup tailored to your organisation’s structure.",
       },
       {
-        icon: Droplet,
+        icon: DropletIcon,
         title: "Drupal + CiviCRM integration",
         description: "Seamless integration between your website and CRM.",
       },
       {
-        icon: Atom,
+        icon: AtomIcon,
         title: "Custom workflows",
         description: "Membership, fundraising and engagement workflows built to fit.",
       },
       {
-        icon: Sun,
+        icon: GearIcon,
         title: "Data migration",
         description: "Safe migration of existing contact and membership data.",
       },
       {
-        icon: MessageSquare,
+        icon: ChatIcon,
         title: "Training",
         description: "Hands-on training so your team can manage CiviCRM with confidence.",
       },
       {
-        icon: MonitorSmartphone,
+        icon: Monitor,
         title: "Ongoing support",
         description: "Continued support as your CRM needs evolve.",
       },

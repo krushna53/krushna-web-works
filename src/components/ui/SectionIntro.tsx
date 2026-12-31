@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Eyebrow from "./Eyebrow";
 
 export default function SectionIntro({
@@ -9,8 +10,8 @@ export default function SectionIntro({
   className = "",
 }: {
   eyebrow: string;
-  title: string;
-  description?: string;
+  title: ReactNode;
+  description?: ReactNode;
   align?: "left" | "center";
   tone?: "light" | "dark";
   className?: string;
@@ -20,13 +21,13 @@ export default function SectionIntro({
   const descColor = tone === "dark" ? "text-primary-100" : "text-ink-500";
 
   return (
-    <div className={`flex max-w-2xl flex-col gap-3 ${alignClasses} ${className}`}>
+    <div className={`flex max-w-[720px] flex-col gap-3 ${alignClasses} ${className}`}>
       <Eyebrow tone={tone === "dark" ? "light" : "primary"}>{eyebrow}</Eyebrow>
-      <h2 className={`text-3xl font-extrabold tracking-tight sm:text-4xl ${headingColor}`}>
+      <h2 className={`text-[28px] leading-[34px] font-extrabold tracking-[-0.5px] sm:text-[38px] sm:leading-[44.8px] sm:tracking-[-0.8px] ${headingColor}`}>
         {title}
       </h2>
       {description && (
-        <p className={`text-base leading-relaxed ${descColor}`}>{description}</p>
+        <p className={`max-w-[620px] text-base leading-relaxed sm:text-[17px] sm:leading-[27.2px] ${descColor}`}>{description}</p>
       )}
     </div>
   );

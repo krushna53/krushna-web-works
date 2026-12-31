@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { ArrowRightIcon, SearchIcon } from "@/components/ui/icons";
 import BlogCard from "@/components/cards/BlogCard";
 import { BLOG_POSTS } from "@/data/blog";
 
@@ -29,10 +29,10 @@ export default function BlogGallery() {
   const visiblePosts = posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="pt-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative w-full max-w-xs">
-          <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-300" />
+        <div className="relative w-full sm:max-w-[340px]">
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-[19px] size-[18px] -translate-y-1/2 text-ink-300" />
           <input
             type="search"
             value={query}
@@ -40,11 +40,12 @@ export default function BlogGallery() {
               setQuery(event.target.value);
               setPage(1);
             }}
-            placeholder="Search articles..."
-            className="w-full rounded-full border border-primary-100 bg-white py-2.5 pr-4 pl-10 text-sm text-ink-900 placeholder:text-ink-300 focus:border-primary-400 focus:outline-none"
+            placeholder="Search articles…"
+            aria-label="Search articles"
+            className="w-full h-[46px] rounded-[10px] border border-line bg-white dark:bg-surface pr-4 pl-[46px] text-sm text-ink-900 placeholder:text-ink-300 focus:border-primary-400 focus:outline-none"
           />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           {FILTERS.map((filter) => {
             const isActive = active === filter;
             return (
@@ -55,10 +56,10 @@ export default function BlogGallery() {
                   setActive(filter);
                   setPage(1);
                 }}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-full border px-[18px] py-2.5 text-sm leading-[17px] font-semibold transition-colors ${
                   isActive
-                    ? "bg-primary-600 text-white"
-                    : "border border-primary-100 text-ink-500 hover:border-primary-300 hover:text-primary-600"
+                    ? "border-primary-600 bg-primary-600 text-white"
+                    : "border-line text-ink-500 hover:border-primary-300 hover:text-primary-600"
                 }`}
               >
                 {filter}
@@ -69,7 +70,7 @@ export default function BlogGallery() {
       </div>
 
       {visiblePosts.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 pt-8 sm:grid-cols-2 lg:grid-cols-3">
           {visiblePosts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}
@@ -81,7 +82,7 @@ export default function BlogGallery() {
       )}
 
       {totalPages > 1 && (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-center gap-2.5 pt-11">
           {Array.from({ length: totalPages }).map((_, index) => {
             const pageNumber = index + 1;
             const isActive = page === pageNumber;
@@ -90,10 +91,10 @@ export default function BlogGallery() {
                 key={pageNumber}
                 type="button"
                 onClick={() => setPage(pageNumber)}
-                className={`flex size-9 items-center justify-center rounded-lg text-sm font-semibold transition-colors ${
+                className={`flex size-[42px] items-center justify-center rounded-[10px] border text-sm leading-[17px] font-bold transition-colors ${
                   isActive
-                    ? "bg-primary-600 text-white"
-                    : "border border-primary-100 text-ink-500 hover:border-primary-300"
+                    ? "border-primary-600 bg-primary-600 text-white"
+                    : "border-line text-ink-900 hover:border-primary-300"
                 }`}
               >
                 {pageNumber}
@@ -103,9 +104,10 @@ export default function BlogGallery() {
           <button
             type="button"
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="rounded-lg border border-primary-100 px-4 py-2 text-sm font-semibold text-ink-500 hover:border-primary-300"
+            className="flex h-[42px] items-center gap-2 rounded-[10px] border border-line px-4 text-sm leading-[17px] font-bold text-ink-900 hover:border-primary-300"
           >
-            Next →
+            Next
+            <ArrowRightIcon className="size-4" />
           </button>
         </div>
       )}

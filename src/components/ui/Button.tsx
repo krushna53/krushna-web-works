@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { isRouteEnabled } from "@/lib/links";
 
 type Variant = "primary" | "secondary" | "outline-light" | "ghost-dark";
@@ -13,7 +13,7 @@ const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
     "bg-primary-600 text-white hover:bg-primary-700 focus-visible:outline-primary-600",
   secondary:
-    "bg-white text-primary-600 border border-primary-600 hover:bg-primary-50 focus-visible:outline-primary-600 dark:bg-transparent",
+    "bg-white text-primary-600 border border-primary-600 hover:bg-primary-50 focus-visible:outline-primary-600 dark:bg-transparent dark:text-primary-400",
   "outline-light":
     "bg-transparent text-white border border-white/60 hover:bg-white/10 focus-visible:outline-white",
   "ghost-dark":
@@ -60,9 +60,8 @@ export default function Button(props: ButtonAsLink | ButtonAsButton) {
     <>
       {children}
       {showArrow && (
-        <ArrowRight
+        <ArrowRightIcon
           className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-          strokeWidth={2.25}
         />
       )}
     </>

@@ -22,9 +22,9 @@ export default function Home() {
       <TeamPreview />
       <Container className="pt-10 pb-20">
         <CtaBanner
-          eyebrow="Let's work together"
-          title="Let's build something meaningful together."
-          description="Share your idea with us and let's explore how we can turn it into a real impact."
+          eyebrow="Let’s work together"
+          title="Let’s build something meaningful together."
+          description="Share your idea with us and let’s explore how we can turn it into a real impact."
           buttonLabel="Contact Us"
           buttonHref="/contact"
         />

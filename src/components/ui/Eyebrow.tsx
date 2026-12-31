@@ -7,10 +7,10 @@ export default function Eyebrow({
   tone?: "primary" | "light";
   className?: string;
 }) {
-  const toneClasses = tone === "light" ? "text-primary-200" : "text-primary-600";
+  const toneClasses = tone === "light" ? "text-primary-300" : "text-primary-600";
   return (
     <p
-      className={`text-xs font-bold tracking-[0.12em] uppercase ${toneClasses} ${className}`}
+      className={`text-xs leading-[15px] font-bold tracking-[1.6px] uppercase ${toneClasses} ${className}`}
     >
       {children}
     </p>

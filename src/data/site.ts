@@ -1,20 +1,18 @@
-import type { LucideIcon } from "lucide-react";
+import { BookOpen, Gem, Globe, Users } from "lucide-react";
 import {
-  Droplet,
-  Atom,
-  Triangle,
-  Search,
-  PenTool,
-  Code2,
-  Sun,
-  ShieldCheck,
-  Users,
-  Lightbulb,
-  CheckCircle2,
-  HeartHandshake,
-  Sparkles,
-  BookOpenCheck,
-} from "lucide-react";
+  AtomIcon,
+  BulbIcon,
+  RocketIcon,
+  ShieldIcon,
+  ChatIcon,
+  CodeIcon,
+  DropletIcon,
+  GearIcon,
+  PencilIcon,
+  SearchIcon,
+  TriangleDownIcon,
+  type IconComponent,
+} from "@/components/ui/icons";
 
 export const CLIENTS = [
   "Acafra UK",
@@ -27,46 +25,46 @@ export const CLIENTS = [
   "Yugma Ventures",
 ];
 
-export const TECHNOLOGIES: { icon: LucideIcon; name: string; description: string }[] = [
-  { icon: Droplet, name: "Drupal", description: "Flexible, secure and scalable websites and applications." },
-  { icon: Atom, name: "React", description: "Modern, performant web applications with great user experiences." },
-  { icon: Triangle, name: "Gatsby", description: "Fast, accessible sites for content-driven experiences." },
-  { icon: Users, name: "CiviCRM", description: "Powerful tools for membership, fundraising and engagement." },
-  { icon: Sun, name: "Consulting & Support", description: "Expert guidance and ongoing support for long-term success." },
+export const TECHNOLOGIES: { icon: IconComponent; name: string; description: string }[] = [
+  { icon: DropletIcon, name: "Drupal", description: "Flexible, secure and scalable websites and applications." },
+  { icon: AtomIcon, name: "React", description: "Modern, performant web applications with great user experiences." },
+  { icon: Globe, name: "Gatsby", description: "Fast, accessible sites for content-driven experiences." },
+  { icon: TriangleDownIcon, name: "CiviCRM", description: "Powerful tools for membership, fundraising and engagement." },
+  { icon: GearIcon, name: "Consulting & Support", description: "Expert guidance and ongoing support for long-term success." },
 ];
 
 export const HOME_PROCESS = [
-  { icon: Droplet, title: "Drupal Development", description: "Flexible, secure and scalable websites" },
-  { icon: Atom, title: "React & Gatsby", description: "Modern, high-performance front ends" },
-  { icon: Triangle, title: "CiviCRM", description: "Build stronger communities" },
-  { icon: Sun, title: "Ongoing Support", description: "Reliable partnership for long-term success" },
+  { icon: DropletIcon, title: "Drupal Development", description: "Flexible, secure and scalable websites" },
+  { icon: AtomIcon, title: "React & Gatsby", description: "Modern, high-performance front ends" },
+  { icon: TriangleDownIcon, title: "CiviCRM", description: "Build stronger communities" },
+  { icon: ChatIcon, title: "Ongoing Support", description: "Reliable partnership for long-term success" },
 ];
 
 export const PROCESS_STEPS = [
-  { icon: Search, title: "Discover", description: "We understand your goals, users and challenges." },
-  { icon: PenTool, title: "Design", description: "We shape the right solution with a focus on usability and impact." },
-  { icon: Code2, title: "Develop", description: "We build with modern, proven technologies and best practices." },
-  { icon: Sun, title: "Support", description: "We provide ongoing support to keep your solutions secure and effective." },
+  { icon: SearchIcon, title: "Discover", description: "We understand your goals, users and challenges." },
+  { icon: PencilIcon, title: "Design", description: "We shape the right solution with a focus on usability and impact." },
+  { icon: CodeIcon, title: "Develop", description: "We build with modern, proven technologies and best practices." },
+  { icon: GearIcon, title: "Support", description: "We provide ongoing support to keep your solutions secure and effective." },
 ];
 
 export const ABOUT_VALUES = [
-  { icon: ShieldCheck, title: "Craft", description: "We care about quality, paying attention to detail and building solutions that last." },
+  { icon: Gem, title: "Craft", description: "We care about quality, paying attention to detail and building solutions that last." },
   { icon: Users, title: "Collaboration", description: "We work closely with our clients and each other — the best results come from shared ideas." },
-  { icon: Lightbulb, title: "Clarity", description: "We value transparent communication, clear processes and honest advice." },
-  { icon: CheckCircle2, title: "Commitment", description: "We are committed to your success, providing reliable support and long-term partnership." },
+  { icon: BulbIcon, title: "Clarity", description: "We value transparent communication, clear processes and honest advice." },
+  { icon: ShieldIcon, title: "Commitment", description: "We are committed to your success, providing reliable support and long-term partnership." },
 ];
 
 export const TEAM_VALUES = [
-  { icon: HeartHandshake, title: "Collaboration", description: "We listen, share ideas and work together to achieve better outcomes." },
-  { icon: ShieldCheck, title: "Ownership", description: "We take responsibility, follow through and care about the impact of our work." },
-  { icon: BookOpenCheck, title: "Continuous learning", description: "We stay curious, embrace new technologies and keep growing as individuals and as a team." },
+  { icon: Users, title: "Collaboration", description: "We listen, share ideas and work together to achieve better outcomes." },
+  { icon: ShieldIcon, title: "Ownership", description: "We take responsibility, follow through and care about the impact of our work." },
+  { icon: BookOpen, title: "Continuous learning", description: "We stay curious, embrace new technologies and keep growing as individuals and as a team." },
 ];
 
 export const TEAM_PROCESS = [
-  { icon: Sparkles, title: "Understand", description: "We start with open conversations to understand your goals and challenges." },
+  { icon: ChatIcon, title: "Understand", description: "We start with open conversations to understand your goals and challenges." },
   { icon: Users, title: "Plan together", description: "We define a clear approach and collaborate on the best way forward." },
-  { icon: Code2, title: "Build and iterate", description: "We develop, test and refine in close partnership, with regular updates." },
-  { icon: HeartHandshake, title: "Deliver and support", description: "We launch, provide ongoing support and continue to work with you as your needs evolve." },
+  { icon: CodeIcon, title: "Build and iterate", description: "We develop, test and refine in close partnership, with regular updates." },
+  { icon: RocketIcon, title: "Deliver and support", description: "We launch, provide ongoing support and continue to work with you as your needs evolve." },
 ];
 
 export const SERVICE_ENGAGEMENT_MODELS = [
