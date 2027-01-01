@@ -126,7 +126,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Building a scalable content architecture in Drupal",
     excerpt:
       "Learn how to structure content, use content types and taxonomies, and plan for growth.",
-    author: "Vinod Kesharia",
+    author: "Vinod Keshariya",
     authorInitials: "VK",
     date: "02 Oct 2026",
     readTime: "7 min read",
@@ -219,7 +219,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Using CiviCRM to strengthen nonprofit engagement",
     excerpt:
       "See how CiviCRM can help organisations manage supporters and build lasting relationships.",
-    author: "Vinod Kesharia",
+    author: "Vinod Keshariya",
     authorInitials: "VK",
     date: "08 Sep 2026",
     readTime: "5 min read",
@@ -277,8 +277,8 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Building more accessible web experiences",
     excerpt:
       "Key principles and practical tips for creating inclusive websites that work for everyone.",
-    author: "Tushar Dontulwar",
-    authorInitials: "TD",
+    author: "Nikita Ghorpade",
+    authorInitials: "NG",
     date: "20 Aug 2026",
     readTime: "5 min read",
     intro: [
@@ -306,7 +306,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Drupal best practices for modern websites",
     excerpt:
       "Proven patterns for building secure, maintainable Drupal sites.",
-    author: "Vinod Kesharia",
+    author: "Vinod Keshariya",
     authorInitials: "VK",
     date: "10 Aug 2026",
     readTime: "6 min read",

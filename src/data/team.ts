@@ -14,7 +14,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     initials: "VK",
-    name: "Vinod Kesharia",
+    name: "Vinod Keshariya",
     role: "Frontend Developer",
     bio: "Focuses on creating fast, responsive and user-friendly web interfaces.",
   },
@@ -25,8 +25,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bio: "Works on scalable web applications using React and related technologies.",
   },
   {
-    initials: "TD",
-    name: "Tushar Dontulwar",
+    initials: "NG",
+    name: "Nikita Ghorpade",
     role: "Web Development Intern",
     bio: "Supports development across projects and keeps learning new technologies every day.",
   },
