@@ -10,7 +10,6 @@ import { NAV_LINKS } from "@/data/nav";
 import Button from "@/components/ui/Button";
 import Logo from "@/components/layout/Logo";
 import ThemeToggle from "@/components/theme/ThemeToggle";
-import { isRouteEnabled } from "@/lib/links";
 
 export default function Header() {
   const pathname = usePathname();
@@ -41,14 +40,6 @@ export default function Header() {
                 ? "border-primary-500 text-primary-600"
                 : "border-transparent text-ink-900"
             }`;
-
-            if (!isRouteEnabled(link.href)) {
-              return (
-                <span key={link.href} className={className}>
-                  {link.label}
-                </span>
-              );
-            }
 
             return (
               <Link
@@ -99,20 +90,6 @@ export default function Header() {
             <nav className="flex flex-col gap-1 px-6 py-4">
               {NAV_LINKS.map((link) => {
                 const active = isActive(link.href);
-                const enabled = isRouteEnabled(link.href);
-
-                if (!enabled) {
-                  return (
-                    <span
-                      key={link.href}
-                      className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                        active ? "bg-primary-50 text-primary-600" : "text-ink-700"
-                      }`}
-                    >
-                      {link.label}
-                    </span>
-                  );
-                }
 
                 return (
                   <Link
@@ -129,7 +106,7 @@ export default function Header() {
                   </Link>
                 );
               })}
-              <div className="mt-2">
+              <div className="mt-2" onClick={() => setOpen(false)}>
                 <Button href="/contact" size="md" className="w-full justify-center">
                   Contact Us
                 </Button>

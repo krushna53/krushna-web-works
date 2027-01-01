@@ -4,7 +4,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import { isRouteEnabled } from "@/lib/links";
+
+const MotionLink = motion.create(Link);
 
 type Variant = "primary" | "secondary" | "outline-light" | "ghost-dark";
 type Size = "md" | "lg";
@@ -74,19 +75,10 @@ export default function Button(props: ButtonAsLink | ButtonAsButton) {
   };
 
   if ("href" in props && props.href) {
-    if (!isRouteEnabled(props.href)) {
-      return (
-        <span className={classes} aria-disabled="true">
-          {content}
-        </span>
-      );
-    }
     return (
-      <motion.div {...motionProps} className="inline-block">
-        <Link href={props.href} className={classes}>
-          {content}
-        </Link>
-      </motion.div>
+      <MotionLink {...motionProps} href={props.href} className={classes}>
+        {content}
+      </MotionLink>
     );
   }
 

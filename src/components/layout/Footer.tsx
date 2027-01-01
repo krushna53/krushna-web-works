@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/layout/Logo";
-import SmartLink from "@/components/ui/SmartLink";
+import Link from "next/link";
 import { FOOTER_PAGE_LINKS } from "@/data/nav";
 import { SITE } from "@/data/site";
 
@@ -40,7 +40,7 @@ export default function Footer() {
             <ul className={LIST}>
               {FOOTER_PAGE_LINKS.map((link) => (
                 <li key={link.href}>
-                  <SmartLink
+                  <Link
                     href={link.href}
                     className={
                       isActive(link.href)
@@ -49,7 +49,7 @@ export default function Footer() {
                     }
                   >
                     {link.label}
-                  </SmartLink>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -60,12 +60,12 @@ export default function Footer() {
             <ul className={LIST}>
               {FOOTER_SERVICES.map((service) => (
                 <li key={service.href}>
-                  <SmartLink
+                  <Link
                     href={service.href}
                     className="transition-colors hover:text-white"
                   >
                     {service.label}
-                  </SmartLink>
+                  </Link>
                 </li>
               ))}
             </ul>

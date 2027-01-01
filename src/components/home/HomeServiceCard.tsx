@@ -1,12 +1,12 @@
 import { ArrowRightIcon } from "@/components/ui/icons";
-import SmartLink from "@/components/ui/SmartLink";
+import Link from "next/link";
 import type { Service } from "@/data/services";
 
 export default function HomeServiceCard({ service }: { service: Service }) {
   const Icon = service.icon;
 
   return (
-    <SmartLink href={`/services/${service.slug}`} className="group block h-full">
+    <Link href={`/services/${service.slug}`} className="group block h-full">
       <div className="flex h-full items-center gap-[18px] rounded-[18px] border border-line bg-white p-6 transition-all duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_16px_32px_-18px_rgba(16,42,67,0.2)] dark:bg-ink-800">
         <span className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600">
           <Icon className="size-[22px]" strokeWidth={1.75} />
@@ -21,6 +21,6 @@ export default function HomeServiceCard({ service }: { service: Service }) {
           <ArrowRightIcon className="size-[14px]" />
         </span>
       </div>
-    </SmartLink>
+    </Link>
   );
 }

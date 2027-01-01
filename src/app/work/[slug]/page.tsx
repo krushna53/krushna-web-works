@@ -9,7 +9,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import IconCircle from "@/components/ui/IconCircle";
 import PlaceholderGraphic from "@/components/ui/PlaceholderGraphic";
 import SectionIntro from "@/components/ui/SectionIntro";
-import SmartLink from "@/components/ui/SmartLink";
+import Link from "next/link";
 import { ArrowRightIcon, BoltIcon, CodeIcon } from "@/components/ui/icons";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 
@@ -176,7 +176,7 @@ export default async function CaseStudyPage({
 
       <section className="pb-6">
         <Container>
-          <SmartLink href={`/work/${nextProject.slug}`} className="group block">
+          <Link href={`/work/${nextProject.slug}`} className="group block">
             <div className="flex items-center gap-5 rounded-[18px] bg-primary-50 p-5 sm:gap-7">
               <PlaceholderGraphic
                 label="Next project"
@@ -190,7 +190,7 @@ export default async function CaseStudyPage({
               </div>
               <ArrowRightIcon className="size-6 text-primary-600 transition-transform group-hover:translate-x-1 sm:size-7" />
             </div>
-          </SmartLink>
+          </Link>
         </Container>
       </section>
 

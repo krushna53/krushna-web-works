@@ -1,6 +1,6 @@
 import type { Service } from "@/data/services";
 import IconCircle from "@/components/ui/IconCircle";
-import SmartLink from "@/components/ui/SmartLink";
+import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ui/icons";
 
 export default function ServiceCard({
@@ -11,7 +11,7 @@ export default function ServiceCard({
   highlighted?: boolean;
 }) {
   return (
-    <SmartLink
+    <Link
       href={`/services/${service.slug}`}
       className={`group flex min-h-[300px] flex-col items-start rounded-[18px] p-8 transition-shadow hover:shadow-lg hover:shadow-primary-900/5 ${
         highlighted
@@ -44,6 +44,6 @@ export default function ServiceCard({
         Explore Service
         <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
       </span>
-    </SmartLink>
+    </Link>
   );
 }

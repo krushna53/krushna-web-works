@@ -2,7 +2,7 @@ import type { Project } from "@/data/projects";
 import Badge from "@/components/ui/Badge";
 import PlaceholderGraphic from "@/components/ui/PlaceholderGraphic";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import SmartLink from "@/components/ui/SmartLink";
+import Link from "next/link";
 
 export default function ProjectCard({
   project,
@@ -16,7 +16,7 @@ export default function ProjectCard({
   graphicLabel?: string;
 }) {
   return (
-    <SmartLink href={href} className="group block h-full">
+    <Link href={href} className="group block h-full">
       <div className="flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-all duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_18px_36px_-18px_rgba(16,42,67,0.22)] dark:bg-ink-800">
         <PlaceholderGraphic label={graphicLabel} className="h-[200px]" />
         <div className="flex flex-1 flex-col p-[22px]">
@@ -33,6 +33,6 @@ export default function ProjectCard({
           </span>
         </div>
       </div>
-    </SmartLink>
+    </Link>
   );
 }

@@ -1,11 +1,11 @@
-import SmartLink from "@/components/ui/SmartLink";
+import Link from "next/link";
 import PlaceholderGraphic from "@/components/ui/PlaceholderGraphic";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { BlogPost } from "@/data/blog";
 
 export default function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <SmartLink href={`/blogs/${post.slug}`} className="group block h-full">
+    <Link href={`/blogs/${post.slug}`} className="group block h-full">
       <div className="flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-all duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_18px_36px_-18px_rgba(16,42,67,0.22)] dark:bg-ink-800">
         <PlaceholderGraphic icon={post.icon} label="Article illustration" className="h-[190px]" />
         <div className="flex flex-1 flex-col p-[22px]">
@@ -20,6 +20,6 @@ export default function BlogCard({ post }: { post: BlogPost }) {
           </span>
         </div>
       </div>
-    </SmartLink>
+    </Link>
   );
 }

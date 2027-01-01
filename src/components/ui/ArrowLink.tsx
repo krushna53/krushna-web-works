@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import SmartLink from "@/components/ui/SmartLink";
+import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ui/icons";
 
 export default function ArrowLink({
@@ -12,12 +12,12 @@ export default function ArrowLink({
   className?: string;
 }) {
   return (
-    <SmartLink
+    <Link
       href={href}
       className={`group inline-flex items-center gap-1.5 text-sm leading-[17px] font-bold ${className}`}
     >
       {children}
       <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-    </SmartLink>
+    </Link>
   );
 }
