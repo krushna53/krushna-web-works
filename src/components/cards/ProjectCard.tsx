@@ -1,6 +1,6 @@
 import type { Project } from "@/data/projects";
 import Badge from "@/components/ui/Badge";
-import PlaceholderGraphic from "@/components/ui/PlaceholderGraphic";
+import ProjectVisual from "@/components/ui/ProjectVisual";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import Link from "next/link";
 
@@ -10,7 +10,7 @@ export default function ProjectCard({
   badge = project.category,
   graphicLabel,
 }: {
-  project: Pick<Project, "title" | "shortDescription"> & Partial<Pick<Project, "slug" | "category">>;
+  project: Pick<Project, "title" | "shortDescription"> & Partial<Pick<Project, "slug" | "category" | "images">>;
   href?: string;
   badge?: string;
   graphicLabel?: string;
@@ -18,7 +18,12 @@ export default function ProjectCard({
   return (
     <Link href={href} className="group block h-full">
       <div className="flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-all duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_18px_36px_-18px_rgba(16,42,67,0.22)] dark:bg-ink-800">
-        <PlaceholderGraphic label={graphicLabel} className="h-[200px]" />
+        <ProjectVisual
+          image={project.images?.[0]}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          label={graphicLabel}
+          className="h-[200px]"
+        />
         <div className="flex flex-1 flex-col p-[22px]">
           <Badge tone="primary" className="w-fit">
             {badge}

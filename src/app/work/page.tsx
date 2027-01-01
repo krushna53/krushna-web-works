@@ -78,7 +78,7 @@ export default function WorkPage() {
 
       <section id="gallery" className="py-14 lg:py-[88px]">
         <Container>
-          <SectionIntro eyebrow="Portfolio" title="Illustrative project gallery" />
+          <SectionIntro eyebrow="Portfolio" title="Our projects" />
           <ProjectGallery />
         </Container>
       </section>

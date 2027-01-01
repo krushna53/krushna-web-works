@@ -16,7 +16,7 @@ export default function WorkPreview() {
               Selected Work
             </p>
             <h2 className="mt-3 text-[32px] leading-[38px] font-extrabold tracking-[-0.6px] text-ink-900 sm:text-[38px] sm:leading-[44.8px] sm:tracking-[-0.8px]">
-              Illustrative project previews
+              Our projects
             </h2>
           </div>
           <ArrowLink href="/work">View All Work</ArrowLink>

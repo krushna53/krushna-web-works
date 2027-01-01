@@ -1,5 +1,7 @@
 export type ProjectCategory = "Drupal" | "React / Gatsby" | "CiviCRM" | "React" | "Web App" | "Support";
 
+export type ProjectImage = { src: string; alt: string };
+
 export type Project = {
   slug: string;
   category: ProjectCategory;
@@ -15,7 +17,11 @@ export type Project = {
   scope: string;
   stack: string;
   client: string;
-  timeline: string;
+  timeline?: string;
+  /** Public website, for real client projects. */
+  liveUrl?: string;
+  /** Homepage screenshot first, then an inner page. Placeholders show when missing. */
+  images?: [ProjectImage, ProjectImage];
   challenge: string;
   approach: string;
   outcome: string;
@@ -24,6 +30,72 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "travelostyle",
+    category: "Drupal",
+    filterGroup: "drupal",
+    title: "TravelOStyle",
+    headline: "TravelOStyle: journeys made for you",
+    breadcrumb: "TravelOStyle",
+    shortDescription:
+      "A travel website with a trip finder and detailed journeys, built on headless Drupal and Next.js.",
+    heroEyebrow: "Case study",
+    heroDescription:
+      "TravelOStyle offers group, private and tailor-made journeys around the world. We built a website where travellers can find, compare and enquire about trips.",
+    tags: ["Headless Drupal", "Next.js", "Travel"],
+    scope: "Website design and build",
+    stack: "Next.js, Drupal (JSON:API)",
+    client: "TravelOStyle",
+    liveUrl: "https://travelostyle.com",
+    images: [
+      { src: "/work/travelostyle-home.webp", alt: "TravelOStyle homepage with trip finder" },
+      { src: "/work/travelostyle-inner.webp", alt: "TravelOStyle India Golden Triangle journey page" },
+    ],
+    challenge:
+      "Each journey carries a lot of detail: itinerary, stays, inclusions and pricing. Travellers needed a simple way to narrow down the options and compare trips.",
+    approach:
+      "We paired a Drupal back end for journeys and destinations with a Next.js front end, and added a trip finder, trip comparison and structured journey pages.",
+    outcome:
+      "TravelOStyle now has one place to present its destinations, journeys and offers, with a clear path from browsing a trip to requesting a quote.",
+    outcomePoints: [
+      { title: "Guided trip search", description: "Search by travel date, destination and way of travel" },
+      { title: "Side-by-side comparison", description: "Travellers can compare trips before they enquire" },
+      { title: "Structured journey pages", description: "Highlights, itinerary, stays and inclusions in one place" },
+    ],
+  },
+  {
+    slug: "britsoap",
+    category: "React",
+    filterGroup: "react-gatsby",
+    title: "BritSoap Machinery",
+    headline: "BritSoap: a digital home for soap plant machinery",
+    breadcrumb: "BritSoap",
+    shortDescription:
+      "A Next.js product website for a manufacturer of complete soap plants and machinery.",
+    heroEyebrow: "Case study",
+    heroDescription:
+      "BritSoap designs, manufactures and installs complete soap plants. We built a website that presents its machinery and services and makes it easy to get in touch.",
+    tags: ["Next.js", "React", "Manufacturing"],
+    scope: "Website design and build",
+    stack: "Next.js, React",
+    client: "BritSoap Machinery Pvt. Ltd.",
+    liveUrl: "https://britsoap.net",
+    images: [
+      { src: "/work/britsoap-home.webp", alt: "BritSoap homepage" },
+      { src: "/work/britsoap-inner.webp", alt: "BritSoap product catalogue" },
+    ],
+    challenge:
+      "BritSoap’s range covers every stage of soap making, from saponification to stamping. Buyers needed to find the right machine without getting lost in technical detail.",
+    approach:
+      "We organised the range into clear product categories with a page for each machine, and kept quote, phone and WhatsApp options within easy reach.",
+    outcome:
+      "BritSoap now has a clear online catalogue of its machinery and services, with direct ways for buyers to start a conversation.",
+    outcomePoints: [
+      { title: "Organised product catalogue", description: "Machines grouped by stage of the production line" },
+      { title: "Direct enquiries", description: "Quote requests, phone and WhatsApp from any page" },
+      { title: "Services explained", description: "Plant design, manufacturing and installation in one place" },
+    ],
+  },
   {
     slug: "environmental-ngo-website",
     category: "Drupal",

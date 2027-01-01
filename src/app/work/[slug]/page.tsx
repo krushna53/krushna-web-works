@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ChartNoAxesColumn, Database, FileText, Monitor, Users } from "lucide-react";
+import { ChartNoAxesColumn, Database, FileText, Globe, Monitor, Users } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Container from "@/components/ui/Container";
 import CtaBanner from "@/components/ui/CtaBanner";
 import Eyebrow from "@/components/ui/Eyebrow";
 import IconCircle from "@/components/ui/IconCircle";
-import PlaceholderGraphic from "@/components/ui/PlaceholderGraphic";
+import ProjectVisual from "@/components/ui/ProjectVisual";
 import SectionIntro from "@/components/ui/SectionIntro";
 import Link from "next/link";
 import { ArrowRightIcon, BoltIcon, CodeIcon } from "@/components/ui/icons";
@@ -51,7 +51,9 @@ export default async function CaseStudyPage({
     { icon: Database, title: "Scope", value: project.scope },
     { icon: CodeIcon, title: "Stack", value: project.stack },
     { icon: Users, title: "Client", value: project.client },
-    { icon: ChartNoAxesColumn, title: "Timeline", value: project.timeline },
+    ...(project.timeline
+      ? [{ icon: ChartNoAxesColumn, title: "Timeline", value: project.timeline }]
+      : []),
   ];
 
   return (
@@ -83,7 +85,10 @@ export default async function CaseStudyPage({
           </div>
           <div className="flex w-full max-w-[592px] shrink-0 justify-center lg:w-[49.4%] lg:shrink">
             <div className="w-full max-w-[520px] rounded-[18px] border border-white/10 bg-[#183553] p-4">
-              <PlaceholderGraphic
+              <ProjectVisual
+                image={project.images?.[0]}
+                sizes="(min-width: 640px) 486px, 90vw"
+                preload
                 icon={Monitor}
                 label="Website screenshot"
                 className="aspect-[486/302] w-full rounded-[10px]"
@@ -111,6 +116,25 @@ export default async function CaseStudyPage({
                   </div>
                 </div>
               ))}
+              {project.liveUrl && (
+                <div className="flex items-center gap-3.5">
+                  <IconCircle icon={Globe} size="xs" className="bg-primary-200 text-primary-600" />
+                  <div>
+                    <dt className="text-[15px] leading-[18px] font-bold text-ink-900">Website</dt>
+                    <dd className="text-[13px] leading-[19.5px]">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-primary-600 hover:underline"
+                      >
+                        {new URL(project.liveUrl).hostname}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+              )}
             </dl>
           </div>
           <div className="grid grid-cols-1 gap-6 pt-6 md:grid-cols-2">
@@ -135,12 +159,14 @@ export default async function CaseStudyPage({
         <Container>
           <SectionIntro eyebrow={project.heroEyebrow} title="Website design" />
           <div className="grid grid-cols-1 gap-6 pt-11 md:grid-cols-2">
-            {["Homepage design", "Stories page design"].map((label) => (
-              <PlaceholderGraphic
+            {["Homepage design", "Stories page design"].map((label, index) => (
+              <ProjectVisual
                 key={label}
+                image={project.images?.[index]}
+                sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
                 icon={Monitor}
                 label={label}
-                className="h-72 w-full rounded-[18px] lg:h-[440px]"
+                className={`w-full rounded-[18px] ${project.images ? "aspect-[3/2] border border-line" : "h-72 lg:h-[440px]"}`}
               />
             ))}
           </div>
@@ -178,7 +204,9 @@ export default async function CaseStudyPage({
         <Container>
           <Link href={`/work/${nextProject.slug}`} className="group block">
             <div className="flex items-center gap-5 rounded-[18px] bg-primary-50 p-5 sm:gap-7">
-              <PlaceholderGraphic
+              <ProjectVisual
+                image={nextProject.images?.[0]}
+                sizes="220px"
                 label="Next project"
                 className="h-24 w-28 shrink-0 rounded-[12px] sm:h-[120px] sm:w-[220px]"
               />
